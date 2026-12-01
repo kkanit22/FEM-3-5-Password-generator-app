@@ -1,0 +1,33 @@
+/* We use the following reset to use our preferred box model 
+and remove user agent padding and margins. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+	--white: #FFFFFF;
+	--black: #000000;
+	/* -----  Grays  ------ */
+	--gray-200: #E6E5EA;
+	--gray-600: #817D92;
+	--gray-700: #54535B;
+	--gray-800: #24232C;
+	--gray-850: #18171F;
+	--gray-900: #12131B;
+	--gray-950: #08070B;
+	/* ------  Colors  ------ */
+	--green: #A4FFAF;
+	--yellow: #F8CD65;
+	--orange: #FB7C58;
+	--red: #F64A4A;
+	/* ------  Gradient  ------ */
+	--gradient: linear-gradient(right, #14131B, #08070B);
+
+
+}
+
+body {
+	
+}
