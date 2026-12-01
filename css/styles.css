@@ -29,5 +29,5 @@ and remove user agent padding and margins. */
 }
 
 body {
-	
+	font-family: "JetBrains Mono", monospace;
 }

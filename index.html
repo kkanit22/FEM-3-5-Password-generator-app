@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+	<link rel="stylesheet" href="./css/styles.css">
+	<link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
 	<script type="text/javascript" src="./js/zxcvbn.js"></script>
 	<script defer src="./js/main.js" type="module"></script>
-  
-  <title>Frontend Mentor | Password generator app</title>
+	<title>Frontend Mentor | Password generator app</title>
 </head>
+
 <body>
+	<header>
+		Password Generator
+	</header>
+	<main>
+		<form>
+			<section class="output">
+				<input type="text" placeholder="P4$5W0rD!" disabled />
+			</section>
+			<section class="settings">
+				<div>
+					<input type="range" id="character-length" name="character-length" min="0" max="20" />
+					<label for="character-length">Character Length</label>
+				</div>
+				<fieldset>
+					<legend>Password Options</legend>
+					<input type="checkbox" id="include-uppercase">
+					<label for="include-uppercase">Include Uppercase Letters</label>
 
-  Password Generator
+					<input type="checkbox" id="include-lowercase">
+					<label for="include-lowercase">Include Lowercase Letters</label>
 
-  P4$5W0rD!
+					<input type="checkbox" id="include-numbers">
+					<label for="include-number">Include Numbers</label>
 
-  Character Length
-
-  Include Uppercase Letters
-  Include Lowercase Letters
-  Include Numbers
-  Include Symbols
-
-  Strength
-
-  Generate
-
+					<input type="checkbox" id="include-symbols">
+					<label for="include-symbols">Include Symbols</label>
+				</fieldset>
+				<div class="strength">
+					<span>Strength</span>
+					<meter id="password-strength" value="0" min="0", max="4">0 out of 4</meter>
+					<label for="password-strength">Poor</label>
+				</div>
+				<button type="button">
+					<span>Generate</span>
+					<img src="./assets/images/icon-arrow-right.svg" />
+				</button>
+			</section>
+		</form>
+	</main>
 </body>
+
 </html>
