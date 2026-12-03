@@ -1,21 +1,96 @@
-
-console.log(zxcvbn('Tr0ub4dour&3'));
+const characterArrays = {
+	lowercaseLettersArray: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j',
+		'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
+	uppercaseLettersArray: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J',
+		'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'],
+	numbersArray: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+	symbolsArray: ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-',
+		'_', '=', '+', '[', ']', '{', '}', ';', ':', ',', '.', '?'],
+};
+const strengthText = ['Miserable', 'Weak', 'Poor', 'Medium', 'Strong'];
 
 const getPercentage = (min, value, max) => {
 	return ((value - min) / (max - min)) * 100;
+}
+const appendArray = (originalArray, appendedArray) => [ ...originalArray, ...characterArrays[appendedArray] ];
+
+const shuffleArray = (array) => {
+	for (let i = array.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[array[i], array[j]] = [array[j], array[i]];
+	}
+	return array;
+}
+const getRandomIndex = (maxIndex) => {
+	const maxUint32 = 0xffffffff;
+	const limit = maxUint32 - (maxUint32 % maxIndex);
+	let array, randomValue;
+	do {
+		array = crypto.getRandomValues(new Uint32Array(1));
+		randomValue = array[0];
+	} while (randomValue >= limit);
+	return randomValue % maxIndex;
 }
 
 
 // ------  State Management  ------
 const initialState = {
+	characterArray: [],
+	charactersAllowed: {
+		uppercaseLetters: false,
+		lowercaseLetters: false,
+		numbers: false,
+		symbols: false,
+	},
 	lengthSliderProgress: 0,
 	lengthValue: 0,
+	defaultPassword: true,
+	password: 'P4$5W0rD!',
+	passwordStrength: 0,
 }
+
 
 const stateReducer = (origState, action) => {
 	switch (action.type) {
+		case 'GENERATE_PASSWORD':
+			if (origState.lengthValue <= 0 || origState.characterArray.length <= 0) return origState;
+			let characterArray = origState.characterArray;
+			let passwordCharacters = [];
+			for (let i = 0; i < origState.lengthValue; i++) {
+				shuffleArray(characterArray);
+				passwordCharacters.push(characterArray[getRandomIndex(characterArray.length - 1)]);
+			}
+			shuffleArray(passwordCharacters);
+			let password = passwordCharacters.join('');
+			let passwordRating = zxcvbn(password).score;
+			return {
+				...origState,
+				defaultPassword: false,
+				password: password,
+				passwordStrength: passwordRating,
+			}
+		case 'UPDATE_ALLOWED_CHARACTERS':
+			return {
+				...origState,
+				charactersAllowed: {
+					...origState.charactersAllowed,
+					...action.value,
+				}
+			}
+		case 'UPDATE_CHARACTER_ARRAY':
+			let array = [];
+			for (const allowedCharacters of Object.entries(currentState.charactersAllowed)) {
+				if (allowedCharacters[1]) {
+					array = appendArray(array, `${allowedCharacters[0]}Array`);
+				}
+			}
+			return {
+				...origState,
+				characterArray: array,
+			}
 		case 'UPDATE_LENGTH_SLIDER':
-			return { ...origState,
+			return {
+				...origState,
 				lengthSliderProgress: Number(action.value),
 				lengthValue: Number(action.value),
 			};
@@ -26,8 +101,18 @@ const stateReducer = (origState, action) => {
 
 // ------  DOM Manipulation  ------
 const dom = {
+	form: document.getElementById("password-options-form"),
+	generatedPasswordBox: document.querySelector('.output'),
+	generatedPasswordText: document.querySelector('.output > span'),
 	lengthSlider: document.getElementById("character-length"),
 	lengthValue: document.querySelector('label[for="character-length"]'),
+	includeUppercaseLetters: document.getElementById('include-uppercase'),
+	includeLowercaseLetters: document.getElementById('include-lowercase'),
+	includeNumbers: document.getElementById('include-numbers'),
+	includeSymbols: document.getElementById('include-symbols'),
+	strengthText: document.querySelector('label[for="password-strength"]'),
+	strengthMeter: document.getElementById('password-strength'),
+	generatePassword: document.querySelector('.generate-password-button'),
 }
 
 const getViewModel = (state) => {
@@ -35,12 +120,22 @@ const getViewModel = (state) => {
 	return {
 		lengthPercentage: lengthSliderPercentage,
 		lengthValue: state.lengthValue,
+		defaultPassword: state.defaultPassword,
+		password: state.password,
+		strengthText: strengthText[state.passwordStrength],
+		strengthMeter: state.passwordStrength,
 	}
 }
 
 const updateDOM = (viewModel) => {
+	if (!viewModel.defaultPassword) {
+		dom.generatedPasswordBox.classList.remove('default-value');
+	}
+	dom.generatedPasswordText.textContent = viewModel.password;
 	dom.lengthSlider.style.setProperty('--progress', `${viewModel.lengthPercentage}%`);
 	dom.lengthValue.dataset.length = viewModel.lengthValue;
+	dom.strengthText.textContent = viewModel.strengthText;
+	dom.strengthMeter.value = viewModel.strengthMeter;
 }
 
 // ------  Event Listeners and Dispatcher  ------
@@ -52,4 +147,20 @@ const dispatch = (action) => {
 	updateDOM(viewModel);
 }
 
-dom.lengthSlider.addEventListener('input', (e) => dispatch({type: 'UPDATE_LENGTH_SLIDER', value: e.target.value}))
+dom.lengthSlider.addEventListener('input', (e) =>
+	dispatch({ type: 'UPDATE_LENGTH_SLIDER', value: e.target.value }))
+dom.includeUppercaseLetters.addEventListener('change', (e) =>
+	dispatch({ type: `UPDATE_ALLOWED_CHARACTERS`, value: { uppercaseLetters: e.target.checked } }))
+dom.includeLowercaseLetters.addEventListener('change', (e) =>
+	dispatch({ type: `UPDATE_ALLOWED_CHARACTERS`, value: { lowercaseLetters: e.target.checked } }))
+dom.includeNumbers.addEventListener('change', (e) =>
+	dispatch({ type: `UPDATE_ALLOWED_CHARACTERS`, value: { numbers: e.target.checked } }))
+dom.includeSymbols.addEventListener('change', (e) =>
+	dispatch({ type: `UPDATE_ALLOWED_CHARACTERS`, value: { symbols: e.target.checked } }))
+dom.form.addEventListener('submit', (e) => {
+	e.preventDefault();
+	dispatch({ type: 'UPDATE_CHARACTER_ARRAY' });
+	dispatch({ type: 'GENERATE_PASSWORD' });
+})
+
+dispatch({ type: '', value: '' });

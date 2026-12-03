@@ -19,9 +19,9 @@
 		Password Generator
 	</header>
 	<main>
-		<form>
+		<form id="password-options-form">
 			<section class="output default-value">
-				<span>P4$5W0rD!</span>
+				<span></span>
 				<button type="button" class="copy-button">
 					<img src="./assets/images/icon-copy.svg" alt="" />
 				</button>
@@ -50,7 +50,7 @@
 					<meter id="password-strength" value="0" min="0", max="4">0 out of 4</meter>
 					<label for="password-strength">Poor</label>
 				</div>
-				<button type="button">
+				<button type="submit" class="generate-password-button">
 					<span>Generate</span>
 					<img src="./assets/images/icon-arrow-right.svg" alt="" />
 				</button>
