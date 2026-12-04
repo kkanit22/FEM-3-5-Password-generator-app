@@ -32,27 +32,37 @@
 					<label for="character-length" data-length="0">Character Length</label>
 				</div>
 				<fieldset>
-					<legend>Password Options</legend>
-					<input type="checkbox" id="include-uppercase">
-					<label for="include-uppercase">Include Uppercase Letters</label>
+					<legend class="visually-hidden">Password Options</legend>
+					<label class="checkbox-label">
+						<input type="checkbox" id="include-uppercase">
+						Include Uppercase Letters
+					</label>
 
-					<input type="checkbox" id="include-lowercase">
-					<label for="include-lowercase">Include Lowercase Letters</label>
+					<label class="checkbox-label">
+						<input type="checkbox" id="include-lowercase">
+						Include Lowercase Letters
+					</label>
 
-					<input type="checkbox" id="include-numbers">
-					<label for="include-number">Include Numbers</label>
+					<label class="checkbox-label">
+						<input type="checkbox" id="include-numbers">
+						Include Numbers
+					</label>
 
-					<input type="checkbox" id="include-symbols">
-					<label for="include-symbols">Include Symbols</label>
+					<label class="checkbox-label">
+						<input type="checkbox" id="include-symbols">
+						Include Symbols
+					</label>
 				</fieldset>
 				<div class="strength">
 					<span>Strength</span>
-					<meter id="password-strength" value="0" min="0", max="4">0 out of 4</meter>
-					<label for="password-strength">Poor</label>
+					<div>
+						<label for="password-strength">Poor</label>
+						<meter id="password-strength" value="0" min="0" , max="4">0 out of 4</meter>
+					</div>
 				</div>
 				<button type="submit" class="generate-password-button">
 					<span>Generate</span>
-					<img src="./assets/images/icon-arrow-right.svg" alt="" />
+					<svg width="12" height="12" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="m5.106 12 6-6-6-6-1.265 1.265 3.841 3.84H.001v1.79h7.681l-3.841 3.84z"/></svg>
 				</button>
 			</section>
 		</form>

@@ -104,6 +104,7 @@ const dom = {
 	form: document.getElementById("password-options-form"),
 	generatedPasswordBox: document.querySelector('.output'),
 	generatedPasswordText: document.querySelector('.output > span'),
+	copyButton: document.querySelector('.copy-button'),
 	lengthSlider: document.getElementById("character-length"),
 	lengthValue: document.querySelector('label[for="character-length"]'),
 	includeUppercaseLetters: document.getElementById('include-uppercase'),
@@ -134,7 +135,7 @@ const updateDOM = (viewModel) => {
 	dom.generatedPasswordText.textContent = viewModel.password;
 	dom.lengthSlider.style.setProperty('--progress', `${viewModel.lengthPercentage}%`);
 	dom.lengthValue.dataset.length = viewModel.lengthValue;
-	dom.strengthText.textContent = viewModel.strengthText;
+	dom.strengthText.textContent = viewModel.defaultPassword ? '' : viewModel.strengthText;
 	dom.strengthMeter.value = viewModel.strengthMeter;
 }
 
@@ -147,6 +148,14 @@ const dispatch = (action) => {
 	updateDOM(viewModel);
 }
 
+dom.copyButton.addEventListener('click', (e) => {
+	navigator.clipboard.writeText(dom.generatedPasswordText.textContent).then(() => {
+		dom.copyButton.classList.add('copied');
+		console.log(dom.copyButton.classList);
+	}).catch((error) => {
+		console.error(error);
+	})
+});
 dom.lengthSlider.addEventListener('input', (e) =>
 	dispatch({ type: 'UPDATE_LENGTH_SLIDER', value: e.target.value }))
 dom.includeUppercaseLetters.addEventListener('change', (e) =>

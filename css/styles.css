@@ -7,7 +7,7 @@ and remove user agent padding and margins. */
 }
 
 :root {
-  --white: #ffffff;
+  --white: #000fff;
   --black: #000000;
   /* -----  Grays  ------ */
   --gray-200: #e6e5ea;
@@ -27,7 +27,7 @@ and remove user agent padding and margins. */
 
   --font-preset-1: 700 2rem / 2.625rem "JetBrains Mono", monospace;
   --font-preset-2: 700 1.5rem / 2rem "JetBrains Mono", monospace;
-  --font-preset-3: 700 2rem / 2.625rem "JetBrains Mono", monospace;
+  --font-preset-3: 700 1.125rem / 1.5rem "JetBrains Mono", monospace;
   --font-preset-4: 700 1rem / 1.25rem "JetBrains Mono", monospace;
 }
 
@@ -73,12 +73,52 @@ form {
   .copy-button {
     background: inherit;
     border: 0;
+		position: relative;
+
+    img {
+      height: 1.25rem;
+
+      @media (min-width: 600px) {
+        height: 1.5rem;
+      }
+    }
+		&.copied::before {
+			color: var(--green);
+			content: 'Copied';
+			font: var(--font-preset-4);
+			position: absolute;
+			top: 50%;
+			left: 0;
+			transform: translate(calc( -1 * ( 100% + 0.5rem ) ), -50%);
+			text-transform: uppercase;
+
+			@media(min-width: 600px) {
+				font: var(--font-preset-3);
+				transform: translate(calc( -1 * ( 100% + 1rem ) ), -50%);
+			}
+		}
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .settings {
   background: var(--gray-800);
   padding: 1rem;
+
+  @media (min-width: 600px) {
+    padding: 1.5rem 2rem;
+  }
 
   .length-slider {
     display: flex;
@@ -97,6 +137,9 @@ form {
       position: relative;
       width: 100%;
 
+      @media (min-width: 600px) {
+        font: var(--font-preset-3);
+      }
       &::after {
         color: var(--green);
         content: attr(data-length);
@@ -104,6 +147,10 @@ form {
         position: absolute;
         top: 0;
         right: 0;
+
+				@media(min-width: 600px) {
+					font: var(--font-preset-1);
+				}
       }
     }
     input[type="range"] {
@@ -111,7 +158,7 @@ form {
       background: transparent;
       cursor: pointer;
       width: 100%;
-			--progress: 0%;
+      --progress: 0%;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -119,21 +166,169 @@ form {
       border-radius: 100%;
       height: 1.75rem;
       width: 1.75rem;
-			margin-top: -0.625rem;
+      margin-top: -0.625rem;
     }
     input[type="range"]::-webkit-slider-runnable-track {
       background: linear-gradient(
-				to right, 
-				var(--green) 0%,
-				var(--green) var(--progress),
-				var(--gray-850) var(--progress),
-				var(--gray-850) 100%
-			);
+        to right,
+        var(--green) 0%,
+        var(--green) var(--progress),
+        var(--gray-850) var(--progress),
+        var(--gray-850) 100%
+      );
       height: 0.5rem;
     }
-		input[type="range"]:active::-webkit-slider-thumb {
-			background: var(--gray-850);
-			box-shadow: inset 0 0 0 0.125rem var(--green);
+    input[type="range"]:is(:hover, :active, :focus-visible) {
+      outline: none;
+
+      &::-webkit-slider-thumb {
+        background: var(--gray-850);
+        box-shadow: inset 0 0 0 0.125rem var(--green);
+      }
+    }
+  }
+
+  fieldset {
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    font: var(--font-preset-4);
+    margin-bottom: 2rem;
+
+		@media(min-width: 600px) {
+			font: var(--font-preset-3);
 		}
+
+    .checkbox-label {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+
+      input[type="checkbox"] {
+        appearance: none;
+        border: 2px solid var(--gray-200);
+        cursor: pointer;
+        height: 1.25rem;
+        width: 1.25rem;
+
+        display: grid;
+        place-content: center;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease;
+
+        &::before {
+          content: url("../assets/images/icon-check.svg");
+          height: 0.5rem;
+          transform: scale(0);
+          transition: transform 150ms ease-in-out;
+        }
+        &:checked {
+          background: var(--green);
+          border: 2px solid var(--green);
+          &::before {
+            transform: scale(1);
+          }
+        }
+        &:is(:hover, :focus, :active) {
+          border: 2px solid var(--green);
+          outline: none;
+        }
+      }
+    }
+  }
+
+  .strength {
+    background: var(--gray-850);
+    color: var(--gray-600);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: var(--font-preset-4);
+    padding: 0.875rem 1rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+
+		@media(min-width: 600px) {
+			font: var(--font-preset-3);
+			padding: 1.5rem 2rem;
+		}
+    div {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      label {
+        color: var(--gray-200);
+        font: var(--font-preset-3);
+      }
+      meter {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background: transparent;
+        border: none;
+        width: 4rem;
+        height: 1.75rem;
+
+        -webkit-mask-image: repeating-linear-gradient(
+          to right,
+          #000 0,
+          #000 10px,
+          transparent 10px,
+          transparent 18px
+        );
+        mask-image: repeating-linear-gradient(
+          to right,
+          #000 0,
+          #000 10px,
+          transparent 10px,
+          transparent 18px
+        );
+
+        &::-webkit-meter-bar {
+          background: repeating-linear-gradient(
+            to right,
+            var(--gray-200) 0,
+            var(--gray-200) 2px,
+            transparent 2px,
+            transparent 8px,
+            var(--gray-200) 8px,
+            var(--gray-200) 10px,
+            transparent 10px,
+            transparent 18px
+          );
+          box-shadow: inset 0 0 0 2px var(--gray-200);
+          height: 1.75rem;
+        }
+        &::-webkit-meter-optimum-value {
+          background: var(--yellow);
+        }
+      }
+    }
+  }
+
+  .generate-password-button {
+    background: var(--green);
+    border: 0;
+    border-radius: 0;
+    color: var(--gray-800);
+    font: var(--font-preset-4);
+    padding: 1rem;
+    text-transform: uppercase;
+    width: 100%;
+
+		@media(min-width: 600px) {
+			padding: 1.5rem;
+		}
+    &:is(:hover, :focus, :active) {
+      background: transparent;
+      box-shadow: inset 0 0 0 2px var(--green);
+      color: var(--green);
+      outline: none;
+    }
   }
 }
