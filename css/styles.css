@@ -73,6 +73,7 @@ form {
   .copy-button {
     background: inherit;
     border: 0;
+		cursor: pointer;
 		position: relative;
 
     img {
@@ -178,6 +179,23 @@ form {
       );
       height: 0.5rem;
     }
+		input[type="range"]::-moz-range-thumb {
+      background: var(--gray-200);
+      border-radius: 100%;
+      height: 1.75rem;
+      width: 1.75rem;
+      margin-top: -0.625rem;
+    }
+    input[type="range"]::-moz-range-track {
+      background: linear-gradient(
+        to right,
+        var(--green) 0%,
+        var(--green) var(--progress),
+        var(--gray-850) var(--progress),
+        var(--gray-850) 100%
+      );
+      height: 0.5rem;
+    }
     input[type="range"]:is(:hover, :active, :focus-visible) {
       outline: none;
 
@@ -185,6 +203,10 @@ form {
         background: var(--gray-850);
         box-shadow: inset 0 0 0 0.125rem var(--green);
       }
+			&::-moz-range-thumb {
+				background: var(--gray-850);
+        box-shadow: inset 0 0 0 0.125rem var(--green);
+			}
     }
   }
 
@@ -214,17 +236,18 @@ form {
         cursor: pointer;
         height: 1.25rem;
         width: 1.25rem;
-
-        display: grid;
-        place-content: center;
+        display: flex;
+        justify-content: center;
+				align-items: center;
         cursor: pointer;
         transition: background-color 150ms ease, border-color 150ms ease;
 
         &::before {
           content: url("../assets/images/icon-check.svg");
-          height: 0.5rem;
+          height: 0.75rem;
           transform: scale(0);
           transition: transform 150ms ease-in-out;
+					/* translate: 0 -25%; */
         }
         &:checked {
           background: var(--green);
@@ -316,6 +339,7 @@ form {
     border: 0;
     border-radius: 0;
     color: var(--gray-800);
+		cursor: pointer;
     font: var(--font-preset-4);
     padding: 1rem;
     text-transform: uppercase;
