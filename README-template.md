@@ -4,22 +4,34 @@ This is a solution to the [Password generator app challenge on Frontend Mentor](
 
 ## Table of contents
 
-- [Overview](#overview)
-  - [The challenge](#the-challenge)
-  - [Screenshot](#screenshot)
-  - [Links](#links)
-- [My process](#my-process)
-  - [Built with](#built-with)
-  - [What I learned](#what-i-learned)
-  - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
-  - [AI Collaboration](#ai-collaboration)
-- [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
+- [Frontend Mentor - Password generator app solution](#frontend-mentor---password-generator-app-solution)
+	- [Table of contents](#table-of-contents)
+	- [Overview](#overview)
+		- [The challenge](#the-challenge)
+		- [Screenshot](#screenshot)
+		- [Links](#links)
+	- [My process](#my-process)
+		- [Built with](#built-with)
+		- [What I learned](#what-i-learned)
+		- [Continued development](#continued-development)
+		- [Useful resources](#useful-resources)
+	- [Author](#author)
 
 ## Overview
+This challenge had more going on than its simple appearance suggested. I needed to style familiar form controls, including a range slider and checkboxes, and build the app’s two core features: generating a password based on the user’s options and estimating its strength.
+
+The biggest CSS challenge was styling both the track and thumb of an <input type="range"> element. I used separate browser-specific pseudo-elements for Chrome, Edge, and Safari on one hand and Firefox on the other:
+
+input[type="range"]::-webkit-slider-runnable-track
+input[type="range"]::-webkit-slider-thumb
+input[type="range"]::-moz-range-track
+input[type="range"]::-moz-range-thumb
+
+I also customized the checkboxes by hiding their default appearance and using a styled ::before pseudo-element.
+
+The biggest JavaScript challenges were generating passwords and estimating their strength. I started with strength estimation because I already had an idea for generating passwords: use Math.random() to select characters from an array. While researching strength estimation, I found zxcvbn. Despite its unusual name, it was easy to add to the project. It looks for common patterns, estimates how many guesses it might take to crack a password, and returns a score from 0 (weakest) to 4 (strongest). I linked to the JavaScript file in the Useful Resources section and loaded it with a script tag in the document’s <head>, which let me call zxcvbn() directly from my code.
+
+For password generation, I initially considered using Math.random() to select characters and a Fisher–Yates shuffle to mix them. But Math.random() is not suitable for generating passwords, so I turned to the Web Crypto API. My implementation shuffles the character pool before each selection, then uses crypto.getRandomValues() to choose an index. After selecting all the characters, it shuffles the password again using Math.random(). I expect, however, that if each index is already chosen uniformly and independently from the same pool, neither shuffle is needed.
 
 ### The challenge
 
@@ -33,20 +45,27 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
+- Desktop View ![screenshot](./assets/screenshots/screenshot-desktop.png)
+- Desktop View with all active state objects showing their active state syling. Pointer cursors added in post editing.  ![screenshot](./assets/screenshots/screenshot-desktop-active.png)
+- Desktop View with generated password copied to clipboard. ![screenshot](./assets/screenshots/screenshot-desktop-copied.png)
+- Tablet View    
+  ![screenshot](./assets/screenshots/screenshot-tablet.png)
+- Tablet View with all active state objects showing their active state syling. Pointer cursors added in post editing.    
+  ![screenshot](./assets/screenshots/screenshot-tablet-active.png)
+- Tablet View with generated password copied to clipboard.   
+  ![screenshot](./assets/screenshots/screenshot-tablet-copied.png)
+- Mobile View  
+  ![screenshot](./assets/screenshots/screenshot-mobile.png)
+- Mobile View with all active state objects showing their active state syling. Pointer cursors added in post editing.  
+  ![screenshot](./assets/screenshots/screenshot-mobile-active.png)
+- Mobile View with generated password copied to clipboard.   
+  ![screenshot](./assets/screenshots/screenshot-mobile-copied.png)
 
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it. 
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [https://github.com/kkanit22/FEM-3-5-Password-generator-app](https://github.com/kkanit22/FEM-3-5-Password-generator-app)
+- Live Site URL: [https://kkanit22.github.io/FEM-3-5-Password-generator-app/](https://kkanit22.github.io/FEM-3-5-Password-generator-app/)
 
 ## My process
 
@@ -55,71 +74,26 @@ Then crop/optimize/edit your image however you like, add it to your project, and
 - Semantic HTML5 markup
 - CSS custom properties
 - Flexbox
-- CSS Grid
 - Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
-
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+- JavaScript
+- Web Crypto API
+- Fisher-Yates Shuffle
+- zxcvbn.js
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
-
-To see how you can add code snippets, see below:
-
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
-```
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
-```
-
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
-
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+As noted in the Overview section, I learned quite a few new things in this challenge, both with css and with JavaScript. I also learned about cryptographic security in the context of modern web development. In particular I found that an rng can still be a pseudo rng with low overhead while providing sufficient entropy to be considered cryptographically secure. A little further research defined an rng as being cryptographically secure if there is no number of previously generated values that can allow mathematical prediction of the next generated number.
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
-
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+The main gains from this challenge are a better understanding of cryptographic security which I intend to carry forward into future projects if the need arises.
 
 ### Useful resources
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
-
-### AI Collaboration
-
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
-
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
-
-**Note: Delete this note and the content above if you didn't use AI, or replace with your own experience.**
+- [zxcvbn](https://github.com/dropbox/zxcvbn) - This is the source of the password strength algorithm I used to test the generated passwords.
+- [MDN Crypto: getRandomValues() method](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues) - This is the MDN documentation about the `crypto.getRandomValues()` instance method that was used to generate random numbers for this app.  
+- [Wikipedia article: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) - I am not always a fan of citing Wikipedia, but this article provides some information about what distinguishes a cryptographically secure pseudo-random number generator and provides links to more reliable resources.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+- Frontend Mentor - [@kkanit22](https://www.frontendmentor.io/profile/kkanit22)
