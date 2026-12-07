@@ -14,22 +14,15 @@ const getPercentage = (min, value, max) => {
 }
 const appendArray = (originalArray, appendedArray) => [ ...originalArray, ...characterArrays[appendedArray] ];
 
-const shuffleArray = (array) => {
-	for (let i = array.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[array[i], array[j]] = [array[j], array[i]];
-	}
-	return array;
-}
 const getRandomIndex = (maxIndex) => {
-	const maxUnbiased = Math.floor(0x100000000 / (maxIndex + 1)) * maxIndex;
+	const maxUnbiased = Math.floor(0x100000000 / maxIndex) * maxIndex;
 	let array, randomValue;
 	do {
 		array = crypto.getRandomValues(new Uint32Array(1));
 		randomValue = array[0];
 	} while (randomValue >= maxUnbiased);
-	
-	return randomValue % (maxIndex + 1);
+	console.log(randomValue % maxIndex)
+	return randomValue % maxIndex;
 }
 
 
@@ -54,13 +47,11 @@ const stateReducer = (origState, action) => {
 	switch (action.type) {
 		case 'GENERATE_PASSWORD':
 			if (origState.lengthValue <= 0 || origState.characterArray.length <= 0) return origState;
-			let characterArray = origState.characterArray;
+			let characterArray = [...origState.characterArray];
 			let passwordCharacters = [];
 			for (let i = 0; i < origState.lengthValue; i++) {
-				shuffleArray(characterArray);
 				passwordCharacters.push(characterArray[getRandomIndex(characterArray.length - 1)]);
 			}
-			shuffleArray(passwordCharacters);
 			let password = passwordCharacters.join('');
 			let passwordRating = zxcvbn(password).score;
 			return {
@@ -79,7 +70,7 @@ const stateReducer = (origState, action) => {
 			}
 		case 'UPDATE_CHARACTER_ARRAY':
 			let array = [];
-			for (const allowedCharacters of Object.entries(currentState.charactersAllowed)) {
+			for (const allowedCharacters of Object.entries(origState.charactersAllowed)) {
 				if (allowedCharacters[1]) {
 					array = appendArray(array, `${allowedCharacters[0]}Array`);
 				}
@@ -151,7 +142,6 @@ const dispatch = (action) => {
 dom.copyButton.addEventListener('click', (e) => {
 	navigator.clipboard.writeText(dom.generatedPasswordText.textContent).then(() => {
 		dom.copyButton.classList.add('copied');
-		console.log(dom.copyButton.classList);
 	}).catch((error) => {
 		console.error(error);
 	})

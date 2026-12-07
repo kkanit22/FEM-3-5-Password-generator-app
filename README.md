@@ -86,7 +86,7 @@ As noted in the Overview section, I learned quite a few new things in this chall
 
 ### Continued development
 
-The main gains from this challenge are a better understanding of cryptographic security which I intend to carry forward into future projects if the need arises.
+The main gains from this challenge are a better understanding of cryptographic security which I intend to carry forward into future projects if the need arises. I also intend to explore methods of removing modulo bias, and the necessity of the Fischer-Yates shuffles in the password generator.
 
 ### Useful resources
 
