@@ -22,14 +22,14 @@ const shuffleArray = (array) => {
 	return array;
 }
 const getRandomIndex = (maxIndex) => {
-	const maxUint32 = 0xffffffff;
-	const limit = maxUint32 - (maxUint32 % maxIndex);
+	const maxUnbiased = Math.floor(0x100000000 / (maxIndex + 1)) * maxIndex;
 	let array, randomValue;
 	do {
 		array = crypto.getRandomValues(new Uint32Array(1));
 		randomValue = array[0];
-	} while (randomValue >= limit);
-	return randomValue % maxIndex;
+	} while (randomValue >= maxUnbiased);
+	
+	return randomValue % (maxIndex + 1);
 }
 
 
