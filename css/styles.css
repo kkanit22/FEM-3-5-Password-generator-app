@@ -7,7 +7,7 @@ and remove user agent padding and margins. */
 }
 
 :root {
-  --white: #000fff;
+  --white: #FFFFFF;
   --black: #000000;
   /* -----  Grays  ------ */
   --gray-200: #e6e5ea;
@@ -76,13 +76,24 @@ form {
 		cursor: pointer;
 		position: relative;
 
-    img {
-      height: 1.25rem;
+		svg {
+			color: var(--green);
+			width: 1.09rem;
+			height: 1.25rem;
 
-      @media (min-width: 600px) {
-        height: 1.5rem;
-      }
-    }
+			@media (min-width: 600px) {
+				width: 1.3125rem;
+				height: 1.5rem;
+			}
+		}
+		&:is(:hover, :focus, :active, :focus-visible) {
+			color: var(--white);
+			outline: none;
+
+			svg {
+				color: inherit;
+			}
+		}
 		&.copied::before {
 			color: var(--green);
 			content: 'Copied';
