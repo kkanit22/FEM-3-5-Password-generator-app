@@ -47,7 +47,7 @@ main {
   width: clamp(0rem, 91.5vw, 32rem);
 }
 
-header {
+header h1 {
   color: var(--gray-600);
   font: var(--font-preset-2);
 }
@@ -93,6 +93,10 @@ form {
 			svg {
 				color: inherit;
 			}
+		}
+		&:focus-visible {
+			outline: 1px solid var(--white);
+			outline-offset: 2px;
 		}
 		&.copied::before {
 			color: var(--green);
