@@ -142,6 +142,7 @@ const dispatch = (action) => {
 dom.copyButton.addEventListener('click', (e) => {
 	navigator.clipboard.writeText(dom.generatedPasswordText.textContent).then(() => {
 		dom.copyButton.classList.add('copied');
+		dom.copyButton.querySelector('.visually-hidden').textContent = "Copied to clipboard";
 	}).catch((error) => {
 		console.error(error);
 	})
