@@ -143,6 +143,9 @@ const updateDOM = (viewModel) => {
 	if (viewModel.error.error) {
 		dom.errorSpan.textContent = 'An error was encountered when copying the password to the clipboard. Password not copied!';
 		dom.errorText.textContent = viewModel.error.value;
+	} else {
+		dom.errorSpan.textContent = '';
+		dom.errorText.textContent = '';
 	}
 	if (!viewModel.defaultPassword) {
 		dom.generatedPasswordBox.classList.remove('default-value');
