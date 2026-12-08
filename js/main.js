@@ -14,16 +14,16 @@ const getPercentage = (min, value, max) => {
 }
 const appendArray = (originalArray, appendedArray) => [ ...originalArray, ...characterArrays[appendedArray] ];
 
-const getRandomIndex = (maxIndex) => {
-	if(maxIndex < 9) return;
-	const maxUnbiased = Math.floor(0x100000000 / maxIndex) * maxIndex;
+const getRandomIndex = (limit) => {
+	if(limit < 9) return;
+	const maxUnbiased = Math.floor(0x100000000 / limit) * limit;
 	let array, randomValue;
 	do {
 		array = crypto.getRandomValues(new Uint32Array(1));
 		randomValue = array[0];
 	} while (randomValue >= maxUnbiased);
 
-	return randomValue % maxIndex;
+	return randomValue % limit;
 }
 
 
