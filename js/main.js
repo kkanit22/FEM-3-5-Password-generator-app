@@ -22,10 +22,10 @@ const getRandomIndex = (limit) => {
 		array = crypto.getRandomValues(new Uint32Array(1));
 		randomValue = array[0];
 	} while (randomValue >= maxUnbiased);
-
+	
 	return randomValue % limit;
 }
-// 4 722 185 880
+
 // ------  State Management  ------
 const initialState = {
 	characterArray: [],
@@ -59,7 +59,7 @@ const stateReducer = (origState, action) => {
 			let characterArray = [...origState.characterArray];
 			let passwordCharacters = [];
 			for (let i = 0; i < origState.lengthValue; i++) {
-				passwordCharacters.push(characterArray[getRandomIndex(characterArray.length - 1)]);
+				passwordCharacters.push(characterArray[getRandomIndex(characterArray.length)]);
 			}
 			let password = passwordCharacters.join('');
 			let passwordRating = zxcvbn(password).score;
