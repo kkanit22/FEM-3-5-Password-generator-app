@@ -58,6 +58,13 @@ form {
   gap: 1rem;
 }
 
+.browser-error {
+	position: absolute;
+	top: 50%;
+	right: 50%;
+	transform: translate(-50% -50%);
+}
+
 .output {
   background: var(--gray-800);
   display: flex;

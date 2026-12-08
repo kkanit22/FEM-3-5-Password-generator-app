@@ -12,11 +12,11 @@ const strengthText = ['Miserable', 'Weak', 'Poor', 'Medium', 'Strong'];
 const getPercentage = (min, value, max) => {
 	return ((value - min) / (max - min)) * 100;
 }
-const appendArray = (originalArray, appendedArray) => [ ...originalArray, ...characterArrays[appendedArray] ];
+const appendArray = (originalArray, appendedArray) => [...originalArray, ...characterArrays[appendedArray]];
 
 const getRandomIndex = (limit) => {
-	if(limit < 9) return;
-	const maxUnbiased = Math.floor(0x100000000 / limit) * limit;
+	if (limit < 1) return;
+	const maxUnbiased = Math.floor(0x100000000 / limit) * (limit);
 	let array, randomValue;
 	do {
 		array = crypto.getRandomValues(new Uint32Array(1));
@@ -25,8 +25,7 @@ const getRandomIndex = (limit) => {
 
 	return randomValue % limit;
 }
-
-
+// 4 722 185 880
 // ------  State Management  ------
 const initialState = {
 	characterArray: [],
@@ -35,6 +34,10 @@ const initialState = {
 		lowercaseLetters: false,
 		numbers: false,
 		symbols: false,
+	},
+	error: {
+		error: false,
+		value: '',
 	},
 	lengthSliderProgress: 0,
 	lengthValue: 0,
@@ -46,6 +49,11 @@ const initialState = {
 
 const stateReducer = (origState, action) => {
 	switch (action.type) {
+		case 'BROWSER_ERROR':
+			return {
+				...origState,
+				error: { error: !!action.value, value: action.value}
+			}
 		case 'GENERATE_PASSWORD':
 			if (origState.lengthValue <= 0 || origState.characterArray.length <= 0) return origState;
 			let characterArray = [...origState.characterArray];
@@ -97,6 +105,8 @@ const dom = {
 	generatedPasswordBox: document.querySelector('.output'),
 	generatedPasswordText: document.querySelector('.output > span'),
 	copyButton: document.querySelector('.copy-button'),
+	errorSpan: document.querySelector('.browser-error'),
+	errorText: document.querySelector('.error-text'),
 	lengthSlider: document.getElementById("character-length"),
 	lengthValue: document.querySelector('label[for="character-length"]'),
 	includeUppercaseLetters: document.getElementById('include-uppercase'),
@@ -111,6 +121,7 @@ const dom = {
 const getViewModel = (state) => {
 	const lengthSliderPercentage = Number(getPercentage(dom.lengthSlider.min, state.lengthSliderProgress, dom.lengthSlider.max)) || 0;
 	return {
+		error: state.error,
 		lengthPercentage: lengthSliderPercentage,
 		lengthValue: state.lengthValue,
 		defaultPassword: state.defaultPassword,
@@ -121,6 +132,10 @@ const getViewModel = (state) => {
 }
 
 const updateDOM = (viewModel) => {
+	if (viewModel.error.error) {
+		dom.errorSpan.textContent = 'An error was encountered when copying the password to the clipboard. Password not copied!';
+		dom.errorText.textContent = viewModel.error.value;
+	}
 	if (!viewModel.defaultPassword) {
 		dom.generatedPasswordBox.classList.remove('default-value');
 	}
@@ -141,13 +156,21 @@ const dispatch = (action) => {
 }
 
 dom.copyButton.addEventListener('click', (e) => {
-	navigator.clipboard.writeText(dom.generatedPasswordText.textContent).then(() => {
-		dom.copyButton.classList.add('copied');
-		dom.copyButton.querySelector('.visually-hidden').textContent = "Copied to clipboard";
-	}).catch((error) => {
-		console.error(error);
-	})
+	if (navigator.clipboard && window.isSecureContext) {
+		navigator.clipboard.writeText(dom.generatedPasswordText.textContent).then(() => {
+			dom.copyButton.classList.add('copied');
+			dom.copyButton.querySelector('.visually-hidden').textContent = "Copied to clipboard";
+		}).catch((error) => {
+			console.error(error);
+			dispatch({ type: 'BROWSER_ERROR', value: error })
+		})
+	} else {
+		dispatch({ type: 'BROWSER_ERROR', value: 'navigator.clipboard is unavailable or the window is not in a secure context' });
+	}
 });
+dom.errorSpan.addEventListener('click', () => {
+	dispatch({ type: 'BROWSER_ERROR', value: '' });
+})
 dom.lengthSlider.addEventListener('input', (e) =>
 	dispatch({ type: 'UPDATE_LENGTH_SLIDER', value: e.target.value }))
 dom.includeUppercaseLetters.addEventListener('change', (e) =>
