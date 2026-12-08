@@ -22,8 +22,20 @@ const getRandomIndex = (limit) => {
 		array = crypto.getRandomValues(new Uint32Array(1));
 		randomValue = array[0];
 	} while (randomValue >= maxUnbiased);
-	
+
 	return randomValue % limit;
+}
+
+const generatePassword = (characterArray, length) => {
+	let passwordCharacters = [];
+	for (let i = 0; i < length; i++) {
+		passwordCharacters.push(characterArray[getRandomIndex(characterArray.length)]);
+	}
+	return passwordCharacters.join('');
+}
+
+const getPasswordStrength = (password) => {
+	return zxcvbn(password).score;
 }
 
 // ------  State Management  ------
@@ -52,17 +64,13 @@ const stateReducer = (origState, action) => {
 		case 'BROWSER_ERROR':
 			return {
 				...origState,
-				error: { error: !!action.value, value: action.value}
+				error: { error: !!action.value, value: action.value }
 			}
 		case 'GENERATE_PASSWORD':
 			if (origState.lengthValue <= 0 || origState.characterArray.length <= 0) return origState;
 			let characterArray = [...origState.characterArray];
-			let passwordCharacters = [];
-			for (let i = 0; i < origState.lengthValue; i++) {
-				passwordCharacters.push(characterArray[getRandomIndex(characterArray.length)]);
-			}
-			let password = passwordCharacters.join('');
-			let passwordRating = zxcvbn(password).score;
+			let password = generatePassword(characterArray, origState.lengthValue);
+			let passwordRating = getPasswordStrength(password);
 			return {
 				...origState,
 				defaultPassword: false,
