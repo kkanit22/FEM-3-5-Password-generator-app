@@ -61,6 +61,7 @@ form {
 .browser-error {
 	height: 0;
 	width: 0;
+	position: absolute;
 }
 
 .browser-error[data-active-error="true"] {
