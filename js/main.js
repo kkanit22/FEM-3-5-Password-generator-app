@@ -64,7 +64,7 @@ const stateReducer = (origState, action) => {
 		case 'BROWSER_ERROR':
 			return {
 				...origState,
-				error: { error: !!action.value, value: action.value }
+				error: { error: !!action.value, value: action.value.message }
 			}
 		case 'GENERATE_PASSWORD':
 			if (origState.lengthValue <= 0 || origState.characterArray.length <= 0) return origState;
@@ -113,7 +113,8 @@ const dom = {
 	generatedPasswordBox: document.querySelector('.output'),
 	generatedPasswordText: document.querySelector('.output > span'),
 	copyButton: document.querySelector('.copy-button'),
-	errorSpan: document.querySelector('.browser-error'),
+	browserError: document.querySelector('.browser-error'),
+	errorSpan: document.querySelector('.default-text'),
 	errorText: document.querySelector('.error-text'),
 	lengthSlider: document.getElementById("character-length"),
 	lengthValue: document.querySelector('label[for="character-length"]'),
@@ -172,6 +173,7 @@ dom.copyButton.addEventListener('click', (e) => {
 			dom.copyButton.classList.add('copied');
 			dom.copyButton.querySelector('.visually-hidden').textContent = "Copied to clipboard";
 		}).catch((error) => {
+			dom.browserError.dataset.activeError = true;
 			console.error(error);
 			dispatch({ type: 'BROWSER_ERROR', value: error })
 		})
@@ -179,7 +181,8 @@ dom.copyButton.addEventListener('click', (e) => {
 		dispatch({ type: 'BROWSER_ERROR', value: 'navigator.clipboard is unavailable or the window is not in a secure context' });
 	}
 });
-dom.errorSpan.addEventListener('click', () => {
+dom.browserError.addEventListener('click', () => {
+	dom.browserError.dataset.activeError = false;
 	dispatch({ type: 'BROWSER_ERROR', value: '' });
 })
 dom.lengthSlider.addEventListener('input', (e) =>

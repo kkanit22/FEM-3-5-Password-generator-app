@@ -59,10 +59,25 @@ form {
 }
 
 .browser-error {
+	height: 0;
+	width: 0;
+}
+
+.browser-error[data-active-error="true"] {
+	background: var(--black);
+	box-shadow: inset 0 0 0 2px solid red;
+	color: var(--red);
+	font: var(--font-preset-4);
+	padding: 0.5rem;
 	position: absolute;
-	top: 50%;
-	right: 50%;
-	transform: translate(-50% -50%);
+	top: 2rem;
+	width: 80%;
+	height: auto;
+
+	code {
+		display: block;
+		padding: 0.5rem;
+	}
 }
 
 .output {
